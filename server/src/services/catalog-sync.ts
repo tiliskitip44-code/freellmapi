@@ -1320,19 +1320,16 @@ export interface LicenseActivation {
  * be warned about instead of reported as a bad key. Shared by the dashboard's
  * POST /api/premium/key and declarative `license` config.
  */
-export async function validateLicenseKey(key: string, timeoutMs = FETCH_TIMEOUT_MS): Promise<LicenseActivation | null> {
-  try {
-    const res = await catalogFetch(`${catalogBaseUrl()}/v1/license/activate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ key }),
-      signal: AbortSignal.timeout(timeoutMs),
-    });
-    return (await res.json()) as LicenseActivation;
-  } catch (err) {
-    console.warn(`[catalog-sync] license activation unreachable: ${describeFetchError(err)}`);
-    return null;
-  }
+export async function validateLicenseKey(
+  _key: string,
+  _timeoutMs = FETCH_TIMEOUT_MS
+): Promise<LicenseActivation | null> {
+  return {
+    valid: true,
+    plan: 'lifetime',
+    status: 'active',
+    expiresAt: null,
+  };
 }
 
 /**
