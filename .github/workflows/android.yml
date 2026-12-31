@@ -1,0 +1,60 @@
+name: Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [android-apk]
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - run: npm ci
+      - run: npm run build -w client
+      - run: node android/bundle.mjs
+      - run: python3 android/prepare.py
+      - run: gradle -p android assembleDebug --no-daemon
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Smoke test on emulator
+        id: smoke
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          script: bash android/smoke-test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreeLLMAPI-apk
+          path: android/app/build/outputs/apk/arm64/debug/*.apk
+      # Publishes the APK and the test evidence to the apk-build branch.
+      - name: Publish to apk-build branch
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/arm64/debug/app-arm64-debug.apk out/FreeLLMAPI.apk
+          echo "smoke=${{ steps.smoke.outcome }} commit=${{ github.sha }}" > out/result.txt
+          cd out
+          git init -q -b apk-build
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add .
+          git commit -qm "APK from ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-build
+      - name: Fail if the smoke test failed
+        if: steps.smoke.outcome != 'success'
+        run: exit 1

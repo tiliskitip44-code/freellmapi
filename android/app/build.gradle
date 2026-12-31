@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.tiliskitip.freellmapi'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.tiliskitip.freellmapi'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    // One APK per CPU: each flavor gets its own Node binary and libraries.
+    flavorDimensions 'abi'
+    productFlavors {
+        arm64 { dimension 'abi' }
+        x86_64 { dimension 'abi' }
+    }
+    // The node executable must be unpacked on disk so it can be run.
+    packaging { jniLibs { useLegacyPackaging true } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
