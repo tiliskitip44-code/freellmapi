@@ -1,0 +1,24 @@
+--------- beginning of main
+12-31 10:03:16.143  2206  2335 I freellmapi: ◇ injected env (0) from ../.env // tip: ⌘ custom filepath { path: '/custom/path/.env' }
+12-31 10:03:16.384  2206  2335 I freellmapi: [db] leaving permissions on /data/user/0/com.tiliskitip.freellmapi/files/data as they are: it is not a directory this server created. The WAL sidecars written there inherit whatever it already grants. Set FREEAPI_DB_DIR_HARDENING=1 if it belongs to this account alone.
+12-31 10:03:16.387  2206  2335 I freellmapi: Database initialized at /data/user/0/com.tiliskitip.freellmapi/files/data/freeapi.db
+12-31 10:03:16.394  2206  2335 I freellmapi: [crypto] No ENCRYPTION_KEY set — generated a local dev key at /data/user/0/com.tiliskitip.freellmapi/files/data/.encryption-key. Set ENCRYPTION_KEY for production.
+12-31 10:03:16.395  2206  2335 I freellmapi: Seeded 25 models and fallback config
+12-31 10:03:16.415  2206  2335 I freellmapi: 
+12-31 10:03:16.415  2206  2335 I freellmapi:   A unified API key was generated. Open the dashboard and retrieve it from the Keys page.
+12-31 10:03:16.415  2206  2335 I freellmapi:   The key is intentionally not printed to logs.
+12-31 10:03:16.415  2206  2335 I freellmapi: 
+12-31 10:03:16.416  2206  2335 I freellmapi: Created Default profile
+12-31 10:03:16.473  2206  2335 I freellmapi: 
+12-31 10:03:16.473  2206  2335 I freellmapi:   First-run setup code: L7LL7HPPAW
+12-31 10:03:16.473  2206  2335 I freellmapi:   A browser on this machine can finish setup without it. From any
+12-31 10:03:16.474  2206  2335 I freellmapi:   other device, enter this code to create the first account.
+12-31 10:03:16.474  2206  2335 I freellmapi: 
+12-31 10:03:16.474  2206  2335 I freellmapi: [proxy] Not configured — outbound requests go direct.
+12-31 10:03:16.484  2206  2335 I freellmapi: Server running on http://127.0.0.1:3001
+12-31 10:03:16.484  2206  2335 I freellmapi: Proxy endpoint: http://127.0.0.1:3001/v1/chat/completions
+12-31 10:03:16.484  2206  2335 I freellmapi: [Health] Starting health checker (every ~300s ±20%)
+12-31 10:03:16.485  2206  2335 I freellmapi: [catalog-sync] polling https://api.freellmapi.co every 12h
+12-31 10:03:16.485  2206  2335 I freellmapi: [CooldownProbe] starting cooldown-probe recovery (scan every 60s)
+12-31 10:03:27.206  2206  2335 I freellmapi: [keyless] new install: enabled 9 no-key provider(s): aihorde, aisense, classifierdev, halx, keenable, kilo, ovh, parallel, tanod
+12-31 10:03:27.276  2206  2335 I freellmapi: [catalog-sync] applied monthly v2026.12.30.8e2e1d: 28 updated, 702 new, 90 removed, 226 quirks
