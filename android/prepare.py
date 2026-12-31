@@ -42,9 +42,12 @@ for flavor, arch in (("arm64", "aarch64"), ("x86_64", "x86_64")):
             subprocess.run(["dpkg-deb", "-x", deb, f"{tmp}/root"], check=True)
         usr = pathlib.Path(tmp, "root/data/data/com.termux/files/usr")
         shutil.copy(usr / "bin" / "node", jni / "libnode.so")
-        for so in (usr / "lib").glob("*.so*"):
-            if so.is_symlink():
-                continue
-            dyn = subprocess.run(["readelf", "-d", so], capture_output=True, text=True).stdout
-            soname = re.search(r"SONAME.*\[(.+)\]", dyn)
-            shutil.copy(so, libs / (soname.group(1) if soname else so.name))
+        # Copy each library under the exact name the binaries ask for.
+        queue, done = [jni / "libnode.so"], set()
+        while queue:
+            dyn = subprocess.run(["readelf", "-d", queue.pop()], check=True, capture_output=True, text=True).stdout
+            for name in re.findall(r"NEEDED.*\[(.+)\]", dyn):
+                if name not in done and (usr / "lib" / name).exists():
+                    done.add(name)
+                    shutil.copy(usr / "lib" / name, libs / name)
+                    queue.append(libs / name)
